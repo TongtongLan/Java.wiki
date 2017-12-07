@@ -6,7 +6,7 @@ JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使�
 
 　　启动（Bootstrap）类加载器：引导类加载器是用 本地代码实现的类加载器，它负责将 <JAVA_HOME>/lib下面的核心类库 或 -Xbootclasspath选项指定的jar包等 虚拟机识别的类库 加载到内存中。由于引导类加载器涉及到虚拟机本地实现细节，开发者无法直接获取到启动类加载器的引用，所以 不允许直接通过引用进行操作。
 
-**一般而言，{JRE_HOME}/lib下存放着JVM正常工作所需要的系统类，如下表所示：**
+**一般而言，{JRE_HOME}/lib下存放着JVM正常工作所需要的系统类，如下表所示：**（可以查看JRE System Library中 <JAVA_HOME>/lib下的内容）
 
 * rt.jar：运行环境包，rt即runtime，J2SE 的类定义都在这个包内
 

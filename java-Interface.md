@@ -1,0 +1,1 @@
+[ LittlePanpc Hell is empty. All devils are here. java中接口之间的继承 ](http://www.cnblogs.com/littlepanpc/p/3616300.html)

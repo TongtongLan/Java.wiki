@@ -1,3 +1,5 @@
+[Java：方法的虚分派(virtual dispatch)和方法表（method table）](http://blog.csdn.net/biaobiaoqi/article/details/6894869)
+
 # 方法调用
 
 方法调用不等同于方法执行，方法调用阶段唯一的任务就是确定被调用方法的版本，暂时并不涉及方法内部的具体执行过程。通过Class文件结构可以知道一切方法调用在class文件中都是以符号引用来表示的，而非方法在实际运行时内存布局中的入口地址（即直接引用）。

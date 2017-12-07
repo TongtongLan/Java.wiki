@@ -1,10 +1,14 @@
 [深入理解Java类加载器(一)：Java类加载原理解析](http://blog.csdn.net/justloveyou_/article/details/72217806)
 
-JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使用如下三种类型的类加载器：
+# 几种类加载器
 
-## 启动（Bootstrap）类加载器
+JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使用三种类型的类加载器，此外还可使用用户自定义类加载器：
 
-　　启动（Bootstrap）类加载器：引导类加载器是用 本地代码实现的类加载器，它负责将 <JAVA_HOME>/lib下面的核心类库 或 -Xbootclasspath选项指定的jar包等 虚拟机识别的类库 加载到内存中。由于引导类加载器涉及到虚拟机本地实现细节，开发者无法直接获取到启动类加载器的引用，所以 不允许直接通过引用进行操作。
+![类加载器](http://img.blog.csdn.net/20160117130521757)
+
+## 启动类加载器(Bootstrap Class Loader)
+
+　　启动（Bootstrap）类加载器：引导类加载器是用 本地代码实现的类加载器，它负责将 <JAVA_HOME>/lib下面的核心类库 或 -Xbootclasspath选项指定的jar包等虚拟机识别的类库加载到内存中。由于类加载器是使用平台相关的底层C/C++语言实现的，开发者无法直接获取到启动类加载器的引用，用户在编写自定义类加载器时，如果需要把加载请求委派给引导类加载器，可以直接使用null代替（详见　[java.lang.ClassLoader](https://github.com/TongtongLan/Java/wiki/java.lang.ClassLoader%E8%AF%A6%E8%A7%A3)）。但是，我们可以查询某个类是否被引导类加载器加载过。
 
 **一般而言，{JRE_HOME}/lib下存放着JVM正常工作所需要的系统类，如下表所示：**（可以查看JRE System Library中 <JAVA_HOME>/lib下的内容）
 
@@ -20,10 +24,54 @@ JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使�
 
 * net.properties：JVM 网络配置信息
 
-## 扩展（Extension）类加载器
+## 扩展类加载器(Extension Class Loader)
 
-　　扩展（Extension）类加载器：扩展类加载器是由Sun的ExtClassLoader（sun.misc.Launcher$ExtClassLoader）实现的，它负责将 <JAVA_HOME >/lib/ext或者由系统变量-Djava.ext.dir指定位置中的类库 加载到内存中。开发者可以直接使用标准扩展类加载器。
+　　扩展（Extension）类加载器：扩展类加载器是由Sun的ExtClassLoader（sun.misc.Launcher$ExtClassLoader）实现的，它负责将 <JAVA_HOME >/lib/ext或者由系统变量-Djava.ext.dir指定位置中的类库加载到内存中。拓展类加载器是是整个JVM加载器的Java代码可以访问到的类加载器的最顶端，即是超级父加载器，拓展类加载器是没有父类加载器的。开发者可以直接使用标准扩展类加载器。
 
-## 系统（System）类加载器
+## 系统类加载器(Applocatoin Class Loader)
 
-　　系统（System）类加载器：系统类加载器是由 Sun 的 AppClassLoader（sun.misc.Launcher$AppClassLoader）实现的，它负责将 用户类路径(java -classpath或-Djava.class.path变量所指的目录，即当前类所在路径及其引用的第三方类库的路径，如第四节中的问题6所述)下的类库 加载到内存中。开发者可以直接使用系统类加载器。
+　　系统类加载器(Applocatoin Class Loader)：系统类加载器是由 Sun 的 AppClassLoader（sun.misc.Launcher$AppClassLoader）实现的，它负责将用户类路径(java -classpath或-Djava.class.path变量所指的目录，即当前类所在路径及其引用的第三方类库的路径，如第四节中的问题6所述)下的类库加载到内存中。应用类加载器将拓展类加载器当成自己的父类加载器，当其尝试加载类的时候，首先尝试让其父加载器-拓展类加载器加载；如果拓展类加载器加载成功，则直接返回加载结果Class<T> instance,加载失败，则会询问是否引导类加载器已经加载了该类；只有没有加载的时候，应用类加载器才会尝试自己加载。由于xxx.x.xxx.x.x.XClass是整个用户代码的入口，在Java虚拟机规范中，称其为 初始类(Initial Class).开发者可以直接使用系统类加载器。
+
+执行指令 java   xxx.x.xxx.x.x.XClass , 实际上，JVM就是使用的AppClassLoader加载 xxx.x.xxx.x.x.XClass 类的
+
+## 用户自定义类加载器（Customized Class Loader）
+
+用户自定义类加载器（Customized Class Loader）：用户可以自己定义类加载器来加载类。所有的类加载器都要继承java.lang.ClassLoader类。
+
+
+***
+
+
+# 加载器模型——双亲委派模型(parent-delegation model)
+
+对于某个特定的类加载器而言，应该为其指定一个父类加载器（模型要求除了顶层的启动类加载器外，其余的类加载器都应当有自己的父类加载器），当用其进行加载类的时候：
+
+1. 委托父类加载器帮忙加载；
+
+2. 父类加载器加载不了，则查询引导类加载器有没有加载过该类（**这里有歧义，到底是委托启动类加载器加载还是？重点在于扩展类加载器是否把启动类加载器作为对待对待**）；
+
+3. 如果引导类加载器没有加载过该类，则当前的类加载器应该自己加载该类；
+
+4. 若加载成功，返回 对应的Class<T> 对象；若失败，抛出异常“ClassNotFoundException”。
+
+双亲委派模型中的"双亲"并不是指它有两个父类加载器的意思，一个类加载器只应该有一个父加载器。
+
+1. 父类加载器(parent classloader)：它可以替子加载器尝试加载类
+
+2. 引导类加载器（bootstrap classloader）: 子类加载器只能判断某个类是否被引导类加载器加载过，而不能委托它加载某个类；换句话说，就是子类加载器不能接触到引导类加载器，引导类加载器对其他类加载器而言是透明的。
+
+* ### 优点
+
+ｊａｖａ类随着他的类加载器一起具备了一种带有优先级的层次关系。例如ｊａｖａ．ｌａｎｇ．Ｏｂｊｅｃｔ，无论任何类要加载这个类，最终都会委派给处于模型最顶端的启动类加载器，以此来保证Ｏｂｊｅｃｔ类在程序中都是同一个类（类的唯一性由它本身及其类加载器确定）
+
+JVM方法区的类信息区是按照类加载器进行划分的，每个类加载器会维护自己加载类信息；
+
+某个类加载器在加载相应的类时，会相应地在JVM内存堆（Heap）中创建一个对应的Class<T>，用来表示访问该类信息的入口。
+
+![类加载器与Class<T>  实例的关系](http://img.blog.csdn.net/20160123160945853)
+
+###  类加载流程
+
+### 应用类加载器
+
+![类加载流程](http://img.blog.csdn.net/20160119193940660)

@@ -8,7 +8,7 @@ Java虚拟机没有进行强制约束何时开始类加载的时间
 
 * 加载步骤如下：
 
-1. 通过一个类的权限定名来获取定义此类的二进制字节流（注意：没有限制从何处获取二进制字节流），相对于其他阶段此阶段可控性最强（数组类除外），可以使用系统提供的引导[类加载器](https://github.com/TongtongLan/Python/wiki/Java-%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8)，也可以使用用户自定义类加载器完成（即重写类加载器的 loadClass() 方法）
+1. 通过一个类的权限定名来获取定义此类的二进制字节流（注意：没有限制从何处获取二进制字节流），相对于其他阶段此阶段可控性最强（数组类除外），可以使用系统提供的引导[类加载器](https://github.com/TongtongLan/Java/wiki/Java-%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8)，也可以使用用户自定义类加载器完成（即重写类加载器的 loadClass() 方法）
 
 1. 分析并将这些二进制数据流转换为方法区（[Java JVM内存架构](https://github.com/TongtongLan/Python/wiki/Java-JVM%E5%86%85%E5%AD%98%E6%9E%B6%E6%9E%84)：方法区、堆，栈，本地方法栈，pc 寄存器）特定的数据结构（这些数据结构是与实现有关的，不同 JVM 有不同实现）。**这里处理了部分检验，比如类文件的魔数的验证，检查文件是否过长或者过短，确定是否有父类？？？《深入理解虚拟机》中指出这部分是在验证阶段完成的**（除了 Object 类，此类是由启动类加载器加载的，具体见[Java Object类详解](https://github.com/TongtongLan/Python/wiki/Java-Object%E7%B1%BB%E8%AF%A6%E8%A7%A3)）。
 

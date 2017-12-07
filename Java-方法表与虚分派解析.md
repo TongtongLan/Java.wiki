@@ -23,7 +23,7 @@
 
 > invokestatic 与 invokespecial指令调用的方法，都可以在解析阶段唯一确定版本，因此都采用解析调用。这类方法即**非虚方法**，其他方法则是**虚方法**（final 方法除外）
 
-## 解析（Resolution）
+## 解析（Resolution）(详见[Java 类的加载、链接与初始化](https://github.com/TongtongLan/Python/wiki/Java-%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD%E3%80%81%E9%93%BE%E6%8E%A5%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96))
 
 > 在类加载阶段，会将其中一部分符号引用转化为直接引用。
 

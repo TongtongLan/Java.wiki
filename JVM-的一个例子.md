@@ -1,19 +1,26 @@
 为了显示jvm如何使用方法区中的信息，我们据一个例子，我们看下面这个类：
 
-　　`class Lava {`
+``class Lava {``
 
-　　private int speed = 5; // 5 kilometers per hour
-　　void flow() {
-　　}
-　　}
+　　     `private int speed = 5; // 5 kilometers per hour`
 
-　　`class Volcano {`
+　　`void flow() {`
 
-　　public static void main(String[] args) {
-　　Lava lava = new Lava();
-　　lava.flow();
-　　}
-　　}
+　　`}`
+
+``　　}``
+
+　　``class Volcano {``
+
+　　`public static void main(String[] args) {`
+
+　　`Lava lava = new Lava();`
+
+　　`lava.flow();`
+
+　　`}`
+
+　　`}`
 
 　　下面我们描述一下main()方法的第一条指令的字节码是如何被执行的。不同的jvm实现的差别很大，这里只是其中之一。
 

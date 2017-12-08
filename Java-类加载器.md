@@ -2,7 +2,9 @@
 
 # 几种类加载器
 
-JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使用三种类型的类加载器，此外还可使用用户自定义类加载器：
+JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使用三种类型的类加载器，此外还可使用用户自定义类加载器
+
+> Bootstrap是本地代码编写的（例如C）， ExtClassLoader、  AppClassLoader是java代码，都在rt.jar中，且都是sun.misc.Launcher内部类，并由Bootstrap类加载器加载
 
 ![类加载器](http://img.blog.csdn.net/20160117130521757)
 
@@ -40,11 +42,13 @@ JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使�
 
 　　扩展（Extension）类加载器：扩展类加载器是由Sun的ExtClassLoader（sun.misc.Launcher$ExtClassLoader）实现的，它负责将 <JAVA_HOME >/lib/ext或者由系统变量-Djava.ext.dir指定位置中的类库加载到内存中。拓展类加载器是是整个JVM加载器的Java代码可以访问到的类加载器的最顶端，即是超级父加载器，拓展类加载器是没有父类加载器的。开发者可以直接使用标准扩展类加载器。
 
-## 系统类加载器(Applocatoin Class Loader)
+> 具体加载路径可通过 `System.getProperty("java.ext.dirs")` 查看。在使用Java运行程序时，可以指定其搜索路径，例如：java -Djava.ext.dirs=d:\projects\testproj\classes HelloWorld。
 
-　　系统类加载器(Applocatoin Class Loader)：系统类加载器是由 Sun 的 AppClassLoader（sun.misc.Launcher$AppClassLoader）实现的，它负责将用户类路径(java -classpath或-Djava.class.path变量所指的目录，即当前类所在路径及其引用的第三方类库的路径，如第四节中的问题6所述)下的类库加载到内存中。应用类加载器将拓展类加载器当成自己的父类加载器，当其尝试加载类的时候，首先尝试让其父加载器-拓展类加载器加载；如果拓展类加载器加载成功，则直接返回加载结果Class<T> instance,加载失败，则会询问是否引导类加载器已经加载了该类；只有没有加载的时候，应用类加载器才会尝试自己加载。由于xxx.x.xxx.x.x.XClass是整个用户代码的入口，在Java虚拟机规范中，称其为 初始类(Initial Class).开发者可以直接使用系统类加载器。
+## 应用程序类加载器(Applocatoin Class Loader)
 
-执行指令 java   xxx.x.xxx.x.x.XClass , 实际上，JVM就是使用的AppClassLoader加载 xxx.x.xxx.x.x.XClass 类的
+应用程序类加载器(Applocatoin Class Loader)：系统类加载器是由 Sun 的 AppClassLoader（sun.misc.Launcher$AppClassLoader）实现的，它负责将用户类路径(java -classpath或-Djava.class.path变量所指的目录，即当前类所在路径及其引用的第三方类库的路径。应用类加载器将拓展类加载器当成自己的父类加载器，当其尝试加载类的时候，首先尝试让其父加载器-拓展类加载器加载；如果拓展类加载器加载成功，则直接返回加载结果Class<T> instance；加载失败，则会询问是否引导类加载器已经加载了该类；只有没有加载的时候，应用类加载器才会尝试自己加载。由于xxx.x.xxx.x.x.XClass是整个用户代码的入口，在Java虚拟机规范中，称其为初始类(Initial Class).开发者可以直接使用系统类加载器。
+
+如果应用程序没有自定义类加载器，一般情况下应用程序类加载器(Applocatoin Class Loader)即为默认加载器。
 
 ## 用户自定义类加载器（Customized Class Loader）
 

@@ -60,6 +60,8 @@ JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使�
 
 # 加载器模型——双亲委派模型(parent-delegation model)
 
+底层实现机制可见 [java.lang.ClassLoader详解](https://github.com/TongtongLan/Java/wiki/java.lang.ClassLoader%E8%AF%A6%E8%A7%A3)
+
 对于某个特定的类加载器而言，应该为其指定一个父类加载器（模型要求除了顶层的启动类加载器外，其余的类加载器都应当有自己的父类加载器），当用其进行加载类的时候：
 
 1. 委托父类加载器帮忙加载；

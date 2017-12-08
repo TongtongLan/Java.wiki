@@ -10,7 +10,7 @@ JVM预定义的三种类加载器，当JVM启动的时候，Java缺省开始使�
 
 ## 启动类加载器(Bootstrap Class Loader)
 
-　　启动（Bootstrap）类加载器：引导类加载器是用 本地代码实现的类加载器，它负责将 <JAVA_HOME>/lib下面的核心类库 或 -Xbootclasspath选项指定的jar包等虚拟机识别的类库加载到内存中。由于类加载器是使用平台相关的底层C/C++语言实现的，开发者无法直接获取到启动类加载器的引用，用户在编写自定义类加载器时，如果需要把加载请求委派给引导类加载器，可以直接使用null代替（详见　[java.lang.ClassLoader](https://github.com/TongtongLan/Java/wiki/java.lang.ClassLoader%E8%AF%A6%E8%A7%A3)）。但是，我们可以查询某个类是否被引导类加载器加载过。
+　　启动（Bootstrap）类加载器：引导类加载器是用 本地代码实现的类加载器，它负责将 <JAVA_HOME>/lib下面的核心类库 或 -Xbootclasspath选项指定的jar包等虚拟机识别的类库加载到内存中（可以通过 `System.getProperty("sun.boot.class.path")` 查看加载路径）。由于类加载器是使用平台相关的底层C/C++语言实现的，开发者无法直接获取到启动类加载器的引用，用户在编写自定义类加载器时，如果需要把加载请求委派给引导类加载器，可以直接使用null代替（详见　[java.lang.ClassLoader](https://github.com/TongtongLan/Java/wiki/java.lang.ClassLoader%E8%AF%A6%E8%A7%A3)）。但是，我们可以查询某个类是否被引导类加载器加载过。
 
 **一般而言，{JRE_HOME}/lib下存放着JVM正常工作所需要的系统类，如下表所示：**（可以查看JRE System Library中 <JAVA_HOME>/lib下的内容）
 

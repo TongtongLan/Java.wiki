@@ -1,3 +1,29 @@
+**1. Java – Constructor in an Interface?**
+
+**2. What is Marker Interface**
+
+**3. Can we Overload static methods in Java**
+
+**4. Can we Override static methods in Java**
+
+**5. Abstract Class in Java**
+
+**6. how System.out.println() method works ?**
+
+**7. How to make a class Immutable in Java**
+
+**8. Difference Between Interface and Abstract Class in Java**
+
+**9. How to Generate SerialVersionUID in Java**
+
+**10. Serialization and Deserialization in Java**
+
+**11. Java Autoboxing and Unboxing **
+
+**12. How HashMap works in Java**
+
+**13. Difference between Enumeration and Iterator ?**
+
 # 1. Java – Constructor in an Interface?
 
 In order to call a method we need object, since the methods in the interface doesn’t have body there is no need for calling the methods in the Interface. Since we cannot call the methods in the interface, there is no need for creating object for the interface and there is no need for having a constructor in it(Constructors will be called during object creation).Constructors belongs to implementations. An interface, on the other hand is a “contract” for a class that implements it.

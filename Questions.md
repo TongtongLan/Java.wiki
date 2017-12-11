@@ -135,3 +135,37 @@ An abstract class can have constructor, abstract method, non abstract method , d
 ### 抽象类能否被实例化
 
 抽象类不能被实例化，匿名内部类可以实例化是因为此匿名内部类实现了抽象类的方法，即是其子类。
+
+#  how System.out.println() method works ?
+
+* ‘out’ is a static final reference of the PrintStream class declared in the System class.
+
+`public final static PrintStream out = null;`
+
+* ‘out’ is initialized through the setOut() method which is called inisde initializeSystemClass() method of the System class.
+
+`code`
+
+    private static native void setOut0(PrintStream out);
+
+    private static void initializeSystemClass() {
+
+        ......
+
+        FileInputStream fdIn = new FileInputStream(FileDescriptor.in);
+
+        FileOutputStream fdOut = new FileOutputStream(FileDescriptor.out);
+
+        FileOutputStream fdErr = new FileOutputStream(FileDescriptor.err);
+
+        setIn0(new BufferedInputStream(fdIn));
+
+        setOut0(newPrintStream(fdOut, props.getProperty("sun.stdout.encoding")));
+
+        setErr0(newPrintStream(fdErr, props.getProperty("sun.stderr.encoding")));   
+        
+        ......
+
+      } 
+
+* Finally about println(), it is the method which is declared inside the PrintStream class

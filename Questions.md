@@ -61,7 +61,7 @@ We cannot overload two methods which differs in static keyword but has the same 
 
 	at com.javainterviewpoint.OverloadExample.main(OverloadExample.java:21)
 
-# Can we Override static methods in Java
+# 4. Can we Override static methods in Java
 
 No, We cannot Override a static method in Java. Unlike Overloading of static method we cannot do overriding. When we declare a method with same signature and static in both Parent and Child class then it is not considered as Method Overriding as there will not be any Run-time Polymorphism happening.
 
@@ -104,7 +104,7 @@ When the Child class also has defined the same static method like Parent class, 
 
 As per overriding in Java, the display() method of the Child class should be called, since it is a static method overriding will not happen here and hence the Parent class display() method is called here.
 
-# 1. Abstract Class in Java
+# 5. Abstract Class in Java
 
 The abstract keyword can only be used on classes and methods in Java. An abstract class cannot be instantiated and an abstract method can have no implementation. Let’s dig further.
 
@@ -136,7 +136,7 @@ An abstract class can have constructor, abstract method, non abstract method , d
 
 抽象类不能被实例化，匿名内部类可以实例化是因为此匿名内部类实现了抽象类的方法，即是其子类。
 
-#  how System.out.println() method works ?
+#  6. how System.out.println() method works ?
 
 * ‘out’ is a static final reference of the PrintStream class declared in the System class.
 
@@ -169,3 +169,109 @@ An abstract class can have constructor, abstract method, non abstract method , d
       } 
 
 * Finally about println(), it is the method which is declared inside the PrintStream class
+
+# How to make a class Immutable in Java
+
+Immutable class is the one whose state cannot be changed after it is created. The best example for this is String,Integer class in Java, once instantiated the value never be changed.
+
+Immutable class has lots of advantages such as they can be used for the caching purposes as you don’t need to worry about the value changes. Immutable class is thread-safe and hence you don’t need to worry about synchronization issues and can be easily used in the multi-threaded environment.
+
+## How to Make a class Immutable?
+
+You can make the class immutable easily by following the below pointers
+
+* Don’t provide “setter” methods or methods that modify fields or objects referred to by fields.
+
+As the setter method will allow you to change the state of the object and hence avoid it.
+
+* Make all fields final and private.
+
+Making the fields private will let you access the fields only within the class and final keyword will let you prevent the value being changed at any cost. This increases your immutability feature.
+
+* Prevent overriding
+
+The best way to prevent overriding is declaring your class as a final class.
+
+* Factory method instance creation and Private Constructor
+
+ 
+Use factory based instance creation, have a public method to get the object instances. Private Constructor will never allow object creation for your class
+
+* Never pass the reference of the Mutable objects
+
+Immutable object like String,Integer can be passed directly whereas never pass the direct reference of the mutable object, instead create a copy and pass it
+
+`Let put all these and create the immutable class.`
+
+     import java.util.Date;
+
+     public final class ImmutableClassExample 
+     {
+
+        //Both String and Integer is Immutable 
+        private final String val1;
+        private final Integer val2;
+
+        //Date is a Mutable field
+        private final Date date1;
+
+     public ImmutableClassExample(String val1,Integer val2,Date date1)
+     {
+        this.val1=val1;
+        this.val2=val2;
+        this.date1=new Date(date1.getTime());
+     }
+
+     public String getVal1() 
+     {
+        return val1;
+     }
+
+     public Integer getVal2() 
+     {
+        return val2;
+     }
+
+     public Date getDate() 
+     {
+        return new Date(date1.getTime());
+     }
+
+     public static ImmutableClassExample getImmutableClassExampleObject(String a,Integer b,Date c)
+     {
+        return new ImmutableClassExample(a,b,c);
+     }
+
+     public String toString()
+    {
+        return val1+" --- "+val2+" --- "+date1;
+    }
+    }
+
+`Testing our immutable class`
+
+    import java.util.Date;
+
+    public class ImmutableTestMain 
+    {
+
+    public static void main(String[] args) 
+    {
+        ImmutableClassExample ic =ImmutableClassExample.getImmutableClassExampleObject("Java",1,new Date());
+        System.out.println(ic);
+        ImmutableTestMain.changeValues(ic.getVal1(),ic.getVal2(),ic.getDate());
+        System.out.println(ic);
+    }
+
+    public static void changeValues(String val1,Integer val2,Date d)
+    {
+        val1="interview";
+        val2=100;
+        d.setDate(10);
+    }
+    }
+
+You will get the output as
+
+`Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`
+`Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`

@@ -24,6 +24,10 @@
 
 **13. Difference between Enumeration and Iterator ?**
 
+**14. Sort Objects in a ArrayList using Java Comparable Interface**
+
+**15. Sort Objects in a ArrayList using Java Comparator**
+
 # 1. Java – Constructor in an Interface?
 
 In order to call a method we need object, since the methods in the interface doesn’t have body there is no need for calling the methods in the Interface. Since we cannot call the methods in the interface, there is no need for creating object for the interface and there is no need for having a constructor in it(Constructors will be called during object creation).Constructors belongs to implementations. An interface, on the other hand is a “contract” for a class that implements it.
@@ -794,3 +798,127 @@ Both Enumeration and Iterator is used for traversing through the underlying Coll
 Since Enumeration act as the read-only interface it can simply traverse through the Collection. It doesn’t have any methods to add or remove objects from the collection. Enumeration has 2 Major Methods to traverse hasMoreElements(),nextElement().
 
 Using the Iterator you can make modification the Collection which you are iterating. Iterator has remove() which lets you remove the object from the collection even when we are iterating without any ConcurrentModificationException.
+
+# 14. Sort Objects in a ArrayList using Java Comparable Interface
+
+Using the Comparable interface is almost the same as the previous, but here instead of a separate class for implementing the Comparator interface we can implement it in the same Employee Class by overriding the compareTo() method instead of the compare() method. Let see how the objects are sorted using the Comparable interface.
+
+`code example`
+
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Comparator;
+    import java.util.List;
+
+    public class SortObj {
+	public static void main(String args[]) {
+		List l = new ArrayList();
+		l.add(new Employee(20, "javainterviewpoint"));
+		l.add(new Employee(10, "javainterview"));
+		l.add(new Employee(30, "jip"));
+
+		Collections.sort(l);
+		System.out.println(l);
+	}
+    }
+
+    class Employee implements Comparable {
+	private String empname;
+	private int eid;
+
+	public Employee(int eid, String empname) {
+		this.eid = eid;
+		this.empname = empname;
+	}
+
+	public String getEmpname() {
+		return empname;
+	}
+
+	public void setEmpname(String empname) {
+		this.empname = empname;
+	}
+
+	public int getEid() {
+		return eid;
+	}
+
+	public void setEid(int eid) {
+		this.eid = eid;
+	}
+
+	public int compareTo(Employee e1) {
+		// if this.eid is greater than e1's eid then it returns a positive
+		// interger
+		// if this.eid is lesser than e1's eid then it returns a negative
+		// interger
+		// if this.eid is equal than e1's eid then it returns zero
+		return (this.getEid() - e1.getEid());
+	}
+
+	public String toString() {
+		return " \n id : " + this.eid + " empname : " + this.empname;
+	}
+    }
+
+# 15. Sort Objects in a ArrayList using Java Comparator
+
+In order to sort the List of objects we need to implement either Comparable or Comparator interface. In this tutorial you will learn how to use the Comparator interface. This has a method called compare which lets you search between objects based on its properties.
+
+`code example`
+
+    import java.util.Collections;
+    import java.util.Comparator;
+    import java.util.List;
+
+    public class SortObjectOfList {
+
+	public static void main(String args[]) {
+		List l = new ArrayList();
+		l.add(new Employee(20, "javainterviewpoint"));
+		l.add(new Employee(10, "javainterview"));
+		l.add(new Employee(30, "jip"));
+		Collections.sort(l, new ComparatorImpl());
+		System.out.println(l);
+	}
+    }
+
+    class ComparatorImpl implements Comparator {
+
+	public int compare(Employee e1, Employee e2) {
+		// if e1's id is greater than e2's eid then it returns a positive interger
+		// if e1's id is lesser than e2's eid then it returns a negative interger
+		// if e1's id is equal than e2's eid then it returns zero
+		return (e1.getEid() - e2.getEid());
+	}
+    }
+
+    class Employee {
+
+	private String empname;
+	private int eid;
+
+	public Employee(int eid, String empname) {
+		this.eid = eid;
+		this.empname = empname;
+	}
+
+	public String getEmpname() {
+		return empname;
+	}
+
+	public void setEmpname(String empname) {
+		this.empname = empname;
+	}
+
+	public int getEid() {
+		return eid;
+	}
+
+	public void setEid(int eid) {
+		this.eid = eid;
+	}
+	public String toString() {
+		return " \n id : " + this.eid + " empname : " + this.empname;
+	}
+    }

@@ -170,7 +170,7 @@ An abstract class can have constructor, abstract method, non abstract method , d
 
 * Finally about println(), it is the method which is declared inside the PrintStream class
 
-# How to make a class Immutable in Java
+# 7. How to make a class Immutable in Java
 
 Immutable class is the one whose state cannot be changed after it is created. The best example for this is String,Integer class in Java, once instantiated the value never be changed.
 
@@ -276,3 +276,495 @@ You will get the output as
 `Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`
 
 `Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`
+
+# 8. Difference Between Interface and Abstract Class in Java
+
+* The main difference is that the Interfaces are implicitly abstract and cannot have implementation, whereas an abstract class can have a concrete class.
+
+* Interface is implemented using the “implements” keyword. Abstract class can be extended using the “extends” keyword.
+
+* All the variables in an Interface are by default Static and Final whereas an Abstract can have other access specifiers as well.
+
+* The methods in an Interface are by default Public but Abstract class can have non-public(private, protected..) methods too.
+
+* An Interface can extend other Interfaces only but an Abstract class can extend other java classes and implement interfaces.
+
+* Interfaces are absolutely abstract and cannot be instantiated, als0 an abstract class cannot be instantiated but it can be run if it has a main() method. The below code will get executed successfully and will give you the output as “Inside Main method” and followed by “Abstract method called”. So Abstract class can have a main method but still you cannot instantiate the class.
+
+* A Java class can implement multiple interfaces but can extend only one abstract class.
+
+## When to use Interface and Abstract class?
+
+You can use interfaces when you want a full implementation and use abstract classes when you want partial implementation for your design.
+
+# 9. How to Generate SerialVersionUID in Java
+
+SerialVersionUID ensures that we are de-serializing the same class which we serialized already. As serialization will allow only the below changes to the Serialized class before de-serializing.
+
+* Add new variables to the class.
+
+* Changing a transient variable to a non-transient variable
+
+* Changing the static variable to a non-static variable.
+
+## the different ways of generating SerialVersionUID
+
+* Using serialver command
+
+`Command : serialver <<class name>>`
+
+`D:\Jackson>serialver Employee`
+
+`Employee:    static final long serialVersionUID = -136067348552556409L;`
+
+* Using Eclipse IDE
+
+Hover the mouse over the Serialization Class or select the class name and press “ctrl+1” 
+
+* Generating SerialVersionUID Manually
+
+You can give in your own number just append L at the end
+
+`private static final long serialVersionUID = 1L;`
+
+# 10. Serialization and Deserialization in Java
+
+Java Serialization allows us to convert Java Object to a Stream of bytes which we can send through a network or save in a flat file or even in a DB for future usage.Deserialization is the process of converting a stream of bytes back to Java Object which can be used in our program. We will be implementing java.io.Serializable interface to achieve serialization
+
+## Serializable Interface
+
+The serializable interface in java is a marker interface(method with no body). It adds serialization capabilities to the class Employee. Even though it is a marker interface it must be implemented in the class whose object you want to persist.
+
+code example
+
+    import java.io.Serializable;
+
+    public class Employee implements Serializable
+    {
+        private int empId;
+        private String empName;
+	
+    public int getEmpId() {
+        return empId;
+    }
+
+    public String getEmpName() {
+        return empName;
+    }
+
+    public Employee(int empId,String empName)
+    {
+        this.empId=empId;
+        this.empName=empName;
+    }
+    }
+
+We will be using java.util.ObjectOutputStream and java.util.ObjectInputStream to write/read object to/from the file “Persist.txt”
+
+    import java.io.FileInputStream;
+    import java.io.FileOutputStream;
+    import java.io.ObjectInputStream;
+    import java.io.ObjectOutputStream;
+
+    public class SerializationUtility
+    {
+        //Method to serialize and save the object in the file
+        public void serialize(Object obj,String filePath)
+    {
+        try
+        {
+            FileOutputStream fileOutputStream = new FileOutputStream(filePath);
+            ObjectOutputStream outputStream = new ObjectOutputStream(fileOutputStream);
+            outputStream.writeObject(obj);
+            outputStream.flush();
+            outputStream.close();
+        }
+        catch(Exception ee)
+        {
+            ee.printStackTrace();
+        }
+    }
+    
+    //Method to deserialize and return the object
+    public Object deSerialize(String filePath)
+    {
+        Object obj = null;
+        try
+        {
+            FileInputStream fileInputStream = new FileInputStream(filePath);
+            ObjectInputStream inputStream = new ObjectInputStream(fileInputStream);
+            obj = inputStream.readObject();
+        }
+        catch(Exception ee)
+        {
+            ee.printStackTrace();
+        }
+        return obj;
+    }
+    }
+
+Our SerializationUtility class has two methods
+
+1. serialize() : we will make use of java.util.ObjectOutput stream to write the Object which we pass, to the file “Persist.txt”
+
+2. deSerialize(): java.util.ObjectInputStream is used to read the Object from the file and return it back to the user.
+Client.java
+
+    public class Client 
+    {
+    public static void main(String args[])
+    {
+        //Path to store the Serialized object
+        String filePath="D://Persist.txt";
+        Employee emp = new Employee(1,"JavaInterviewPoint");
+        
+        SerializationUtility su = new SerializationUtility();
+        
+        //Serialize emp object
+        su.serialize(emp, filePath);
+        
+        //De-Serialize Employee object
+        Employee ee = (Employee)su.deSerialize(filePath);
+        System.out.println("Employee id : "+ee.getEmpId());
+        System.out.println("Employee Name : "+ee.getEmpName());
+    }
+    }
+
+In our Client.java we have called the serialize() and deSerialize() methods. When we run the above program we will get the output as below and you will have physical file created at your D: Drive
+
+`Employee id : 1`
+
+`Employee Name : JavaInterviewPoint`
+
+## Is sub class Serializable?
+
+If the parent class is Serializable then all the sub class which extends our parent class will be Serializable as well.
+
+## Other Class Reference in a Serializable class
+
+If we have a non-serializable reference of a class inside a Serializable class, then serialization operation will not be performed.In such case, NonSerializableException will be thrown. Let’s look into the below code.
+
+`Employee class is Serializable`
+
+    public class Employee implements Serializable
+    {
+
+        private static final long serialVersionUID = 5414347551602268992L;
+        private int empId;
+        private String empName;
+    
+        Location l;
+    
+	public static long getSerialversionuid() {
+                return serialVersionUID;
+        }
+
+        public Location getL() {
+                return l;
+        }
+
+        public int getEmpId() {
+                return empId;
+        }
+
+        public String getEmpName() {
+                return empName;
+        }
+
+        public Employee(int empId,String empName,Location l)
+        {
+                this.empId=empId;
+                this.empName=empName;
+                this.l = l;
+                l.setAddress("Chennai");
+        }
+    }
+
+`Location class is non Serializable`
+
+    public class Location
+    {
+
+        private String address;
+
+        public String getAddress() {
+                return address;
+        }
+
+        public void setAddress(String address) {
+                this.address = address;
+        }
+    }
+
+`Client`
+
+    public class Client 
+    {
+
+        public static void main(String args[])
+        {
+                //Path to store the Serialized object
+                String filePath="c://Persist.txt";
+                Employee emp = new Employee(1,"JavaInterviewPoint",new Location());
+        
+                SerializationUtility su = new SerializationUtility();
+        
+                //Serialize emp object
+                su.serialize(emp, filePath);
+        
+                //De-Serialize Employee object
+                Employee ee = (Employee)su.deSerialize(filePath);
+                System.out.println("Employee id : "+ee.getEmpId());
+                System.out.println("Employee Name : "+ee.getEmpName());
+                System.out.println("Location : "+ee.getL().getAddress());
+        }
+    }
+
+Now when we run our Client.java we will get java.io.NotSerilizableException
+
+# 11.Java Autoboxing and Unboxing 
+
+Autoboxing and Unboxing are the features included in Java 1.5, where the auto conversion happens from Primitive data type to its corresponding Wrapper Class and Vice-Versa. Autoboxing features allows you to use the primitive data type and object types interchangeably in Java in many places. The most familiar case is that when we use Collections like ArrayList or TreeSet etc.. we all know that it can take only Object data types and not primitive types, then we need to convert primitive to object type and add it to the collection. With the introduction of autoboxing and unboxing the conversion happens automatically by the Java compiler.
+
+## Autoboxing
+
+Conversion of the primitive data types to their corresponding wrapper classes is known as autoboxing.
+
+* Adding values to the collection framework
+
+We all know that collection can take only Object type and not primitive type, even when you add primitives to the collection, the compiler will not throw any error it will do the conversion(Autoboxing) for you.
+
+`code example`
+
+        ArrayList<Integer> arrayList1 = new ArrayList<Integer>();
+
+        arrayList1.add(1);
+
+        arrayList1.add(2);
+
+        arrayList1.add(3);
+
+* Parameter to a Method
+
+When a method is expecting a parameter of Wrapper class type but the parameter passed is of primitive type.
+
+`code example`
+
+    public class Test1 
+    {
+
+        public static void main(String args[])
+        {
+                disp(10);
+        }
+        public static void disp(Integer val)
+        {
+                System.out.println(val);
+        }
+    }
+
+* Assigning Primitives to Wrapper
+
+When you are assigning a primitive type value to wrapper class of its type. For example: The below statements are completely valid
+
+`Float f = 3.0f;`
+
+`Integer i = 3;`
+
+## Unboxing
+
+It is just the reverse process of autoboxing. Automatically converting an object of a wrapper class to its corresponding primitive type is known as unboxing. For example : conversion of Integer to int, Float to float, Double to double etc.
+
+* Retrieving value from the Collection Framework
+
+The get() Method of the collection will return Wrapper class still you can assign it to primitives.
+
+`code example`
+
+        ArrayList<Integer> arrayList1 = new ArrayList<Integer>();
+
+        int val = arrayList1.get(0);
+
+        Here the arrayList1 returns Integer type object, which compiler unboxes and sets to int val
+
+* Parameter to a Method
+
+When a method is expecting a parameter of primitive type but the parameter passed is of Wrapper class type.
+
+`code example`
+
+     public class Test1 
+     {
+
+        public static void main(String args[])
+        {
+                disp(new Integer(10));
+        }
+
+        public static void disp(int val)
+        {
+                System.out.println(val);
+        }
+     }
+
+Even though the disp() method expects a primitive(int) parameter, but we are passing wrapper class type(Integer) . The program runs fine as the compiler does the Unboxing here.
+
+* Assigning Wrapper to Primitives
+
+When you are assigning a wrapper type to primitives. For example: The below statements are completely valid
+
+`Integer wrapper = new Integer(10);`
+
+`int i = wrapper;`
+
+## How compiler does Autoboxing and Unboxing?（可以通过反编译查看）
+
+* Autoboxing
+
+What we are able to see
+
+`Interger val = 10;`
+
+What compiler does for us
+
+`Integer val = Integer.valueOf(10);`
+
+* Unboxing
+
+What we are able to see
+
+`Integer wrapper = new Integer(10);`
+
+`int val = wrapper;`
+
+What compiler does for us
+
+`Integer wrapper = new Integer(10);`
+
+`int val = wrapper.intValue();`
+
+# 12.How HashMap works in Java
+
+The answer to the question how does a hashmap works is that is it works based on the hashing principle but it is not as simple as it sounds. Hashing is the mechanism of assigning the unique code to a variable or attribute using some algorithm to enable easy retrieval. A true hashing mechanism should always return the same hashCode() when it is applied to the same object.
+
+HashMap.java 中
+
+`transient Node<K,V>[] table;`
+
+the HashMap stores the Objects as Node<K,V> instances, not as key and value.
+
+## What is Node Class?
+
+The HashMap has an inner class called as Node Class which hold the key, value stuff. And there is something called as next, hash which you will get to know a bit later.
+
+`Code`
+
+    static class Node<K,V> implements Map.Entry<K,V> 
+    {
+
+        final K key;
+
+        V value;
+
+        Entry<K,V> next;
+
+        final int hash;
+
+        ........
+    }
+
+As of now, you know that the hashmap stores the Entry instances in an array and not as a key,value pairs. 
+
+## how put() method works internally ?
+
+`The Code implementation of the put method will be like below`
+
+    public V put(K key, V value) 
+    {
+        if (key == null)
+        return putForNullKey(value);
+        int hash = hash(key.hashCode());
+        int i = indexFor(hash, table.length);
+        for (Entry<K,V> e = table[i]; e != null; e = e.next) 
+        {
+                Object k;
+                if (e.hash == hash && ((k = e.key) == key || key.equals(k))) 
+                {
+                        V oldValue = e.value;
+                        e.value = value;
+                        e.recordAccess(this);
+                        return oldValue;
+                }
+        }
+        modCount++;
+        addEntry(hash, key, value, i);
+        return null;
+    }
+
+* First, it checks for the if the key given is null or not, if the given key is null it will be stored in the ‘0’th position as the hashcode of null will be zero.
+
+* Then it applies the hashcode to the key.hashCode() by calling the hashcode method. In order to get the value within the limits of an array the hash(key.hashCode())is called which does some shifting operations to the hashcode.
+
+* The indexFor() method is used to get the exact location to store the Entry object.
+
+* Then comes the most important part what happens if two different object has the same hashcode( eg : Aa,BB will have the same hashcode) and will it be stored in the same bucket. To handle this let’s think of the LinkedList in data structure it will have a next attribute which will always point to the next object . The same way the next attribute in the Entry class points to the next object. Using this different objects with the same hashcode will be placed next to each other.
+
+* In the case of the Collision , the HashMap checks for the value of the next attribute if it is null it inserts the Entry object in that location , if next attribute is not null then it keeps the loop running till next attribute is null then stores the Entry object there.
+
+## How duplicate key is prevented in hashmap ?
+
+As we all know hashmap doesn’t allow duplicates in the key even though we insert the same key with different values the latest value only is returned.
+
+    import java.util.HashMap;
+    import java.util.Map;
+
+    public class HashMapEg 
+    {
+
+	public static void main(String[] args) 
+	{
+		Map map = new HashMap();
+		map.put(1,"sam");   
+		map.put(1,"Ian");   
+		map.put(1,"Scott");   
+		map.put(null,"asdf");
+
+		System.out.println(map);  
+
+	}
+
+    }
+
+For the above code, you will get the output as {null=asdf, 1=Scott}  as the values sam,Ian will be replaced by Scott , So how does this happen.
+
+All the Entry Objects in the LinkedList will have the same hashcode but hashmap uses  equals () method checks the equality if key.equals(k) is true then it will replace the value object inside the Entry class and not the key. So this way it prevents the duplicate key being inserted.
+
+## how get() method works internally ?
+
+It is almost the same logic as applied in put will be used to retrieve the value.
+
+    public V get(Object key) {
+
+	Node<K,V> e;
+
+	return (e = getNode(hash(key), key)) == null ? null : e.value;
+
+    }
+
+* First, it gets the hashcode of the key object which is passed and finds the bucket location.
+
+* If the correct bucket is found it returns the value (e.value)
+
+* If no match is found it returns null.
+
+## What happens if two keys have the same hashcode?
+
+The same collision resolution mechanism will be used here  key.equals(k)  will check until it is true, if true it returns the value of it.
+
+# 13. Difference between Enumeration and Iterator ?
+
+Both Enumeration and Iterator is used for traversing through the underlying Collection. Enumeration can traverse limited collection such as Vectors and HashTable. Whereas Iterator can be used to almost all the Collection. Enumeration is twice as fast as Iterator as it act as read-only interface on the other hand Iterator is much safer as it doesn’t allow any modification to the underlying collection when iterating if any modification occurred it will throw ConcurrentModificationException and hence the Iterators are called as fail-fast Iterator as they fail quickly when it encounters a change.
+
+Since Enumeration act as the read-only interface it can simply traverse through the Collection. It doesn’t have any methods to add or remove objects from the collection. Enumeration has 2 Major Methods to traverse hasMoreElements(),nextElement().
+
+Using the Iterator you can make modification the Collection which you are iterating. Iterator has remove() which lets you remove the object from the collection even when we are iterating without any ConcurrentModificationException.

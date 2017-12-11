@@ -18,7 +18,7 @@
 
 **10. Serialization and Deserialization in Java**
 
-**11. Java Autoboxing and Unboxing **
+**11. Java Autoboxing and Unboxing**
 
 **12. How HashMap works in Java**
 

@@ -274,4 +274,5 @@ Immutable object like String,Integer can be passed directly whereas never pass t
 You will get the output as
 
 `Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`
+
 `Java --- 1 --- Thu Apr 10 15:43:25 IST 2014`

@@ -23,6 +23,14 @@ collection 接口中，`spliterator()`方法调用了Spliterators类中static方
 
 ABOUT 静态方法`spliterator(...)`
 
-* 静态方法`spliterator(...)`是一个重载在方法，在调用时采用方法动态分派，根据传入参数类型确定具体调用的方法。
+* 一个重载在方法，在调用时采用方法动态分派，根据传入参数类型确定具体调用的方法。
 
-* 
+* 工厂模式，创建Spliterators类中，实现Spliterator接口的默认静态内部类实例。这些类仅实现了Spliterator接口声明的四个方法并提供两个有参构造方法。包括：
+
+`static final class ArraySpliterator<T> implements Spliterator<T>`
+
+`static final class IntArraySpliterator implements Spliterator.OfInt`
+
+`static final class LongArraySpliterator implements Spliterator.OfLong`
+
+`static final class DoubleArraySpliterator implements Spliterator.OfDouble`

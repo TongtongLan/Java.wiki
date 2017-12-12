@@ -4,4 +4,25 @@
 
 Implementation Requirements:
 
-    The default method implementations (inherited or otherwise) do not apply any synchronization protocol. If a Collection implementation has a specific synchronization protocol, then it must override default implementations to apply that protocol.
+The default method implementations (inherited or otherwise) do not apply any synchronization protocol. If a Collection implementation has a specific synchronization protocol, then it must override default implementations to apply that protocol.
+
+collection 接口继承了一个接口 Iterator, 并重写了接口的两个方法：
+
+`default Spliterator<E> spliterator()`
+
+    @Override
+    default Spliterator<E> spliterator() {
+        return Spliterators.spliterator(this, 0);
+    }
+
+`Iterator<E> iterator();`
+
+对于Spliterator接口的设计思想，应该要提到的是Java7的Fork/Join(分支/合并)框架，总得来说就是用递归的方式把并行的任务拆分成更小的子任务，然后把每个子任务的结果合并起来生成整体结果。带着这个理解来看看Spliterator接口提供的方法，可见[Java diference between java.lang.spliterator and java.lang.Iterator and java.lang.Iterable](https://github.com/TongtongLan/Java/wiki/Java-diference-between-java.lang.spliterator-and-java.lang.Iterator-and-java.lang.Iterable)
+
+collection 接口中，`spliterator()`方法调用了Spliterators类中static方法`spliterator(...)`，以返回一个Spliterator实例。
+
+ABOUT 静态方法`spliterator(...)`
+
+* 静态方法`spliterator(...)`是一个重载在方法，在调用时采用方法动态分派，根据传入参数类型确定具体调用的方法。
+
+* 

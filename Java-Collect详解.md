@@ -37,7 +37,8 @@ ABOUT 静态方法`spliterator(...)`
 
 `static final class DoubleArraySpliterator implements Spliterator.OfDouble`
 
-java 1.8 中还提供了一种default方法，用于根据传入谓词对集合对象筛选。具体实现采用Iterator
+java 1.8 中还提供了一种default方法，用于根据传入谓词对集合对象筛选。具体实现采用迭代器及remove()方法。
+
 `removeIf(Predicate<? super E> filter)`
 
     default boolean removeIf(Predicate<? super E> filter) {

@@ -16,13 +16,13 @@ Note that the fail-fast behavior of an iterator cannot be guaranteed as it is, g
 
 Constructs an empty list with an initial capacity of ten.
 
-1. `public ArrayList(Collection<? extends E> c)` 
+2. `public ArrayList(Collection<? extends E> c)` 
 
 Constructs a list containing the elements of the specified collection, in the order they are returned by the collection's iterator.
 
 调用 `Collections.toArray()` 方法将Collection对象转化为数组，调用`Array.copyOf()` 方法将数组保存为ArrayList实例。
 
-1. `public ArrayList(int initialCapacity)`  
+3. `public ArrayList(int initialCapacity)`  
 
 Constructs an empty list with the specified initial capacity.
 

@@ -1,4 +1,4 @@
-这个类及其迭代器实现了Collection和Iterator接口的所有可选方法。
+继承 AbstractConllection 类，实现 Deque 接口。这个类及其迭代器实现了Collection和Iterator接口的所有可选方法。
 
 Deque接口的可调整大小的实现。 Array deques没有容量限制;他们根据需要增长以支持使用。他们不是线程安全的;在没有外部同步的情况下，它们不支持多线程的并发访问。空元素是被禁止的。**This class is likely to be faster than Stack when used as a stack, and faster than LinkedList when used as a queue.（当用作堆栈时，该类可能比Stack快，在用作队列时比LinkedList快。）**
 

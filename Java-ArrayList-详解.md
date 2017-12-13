@@ -61,3 +61,7 @@ Trims the capacity of this ArrayList instance to be the list's current size.应�
 ## 延伸
 
 [How to sort ArrayList in java - List Sorting - Ascending Descending Order](http://www.java67.com/2012/08/how-to-sort-arraylist-in-java-list.html)
+
+## About Vector
+
+Vector是同步的。如果不需要线程安全的实现，建议使用ArrayList来代替Vector。
